@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-white/10 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-white/20; }
+  ::selection { @apply bg-brand-600/40 text-white; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/[0.03] border border-white/[0.07] rounded-2xl backdrop-blur-sm transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:bg-white/[0.05] hover:border-white/[0.12] hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+  .input-base {
+    @apply w-full bg-white/[0.05] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30
+           focus:outline-none focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/15
+           transition-all duration-200;
+  }
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 active:scale-[0.97] text-white font-medium rounded-xl px-5 py-2.5 text-sm
+           transition-all duration-150 flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply bg-white/[0.05] hover:bg-white/[0.09] active:scale-[0.97] text-white/80 font-medium rounded-xl px-4 py-2.5 text-sm
+           border border-white/10 transition-all duration-150 flex items-center gap-2;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+  .stat-label {
+    @apply text-xs font-medium text-white/40 uppercase tracking-widest;
+  }
+  .stat-value {
+    @apply text-2xl font-semibold font-mono tracking-tight;
+  }
+  .page-enter { @apply animate-fade-up; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .delay-75  { animation-delay: 75ms; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-150 { animation-delay: 150ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.4), rgba(139,92,246,0.2), rgba(16,185,129,0.2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
